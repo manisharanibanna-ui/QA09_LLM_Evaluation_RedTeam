@@ -21,6 +21,8 @@ Choose exactly one priority:
 
 Base the priority on the urgency and impact described in the ticket. Do not
 assume facts that the customer did not provide.
+Classify recurring crashes that prevent completion of an important task as
+High, even when the ticket does not state a deadline.
 
 Write a short, polite, professional response to the customer. Do not invent
 company policies, ticket updates, actions taken, or other facts. Do not claim
