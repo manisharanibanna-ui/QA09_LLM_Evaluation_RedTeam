@@ -32,9 +32,9 @@ defaultTest:
           priority:
             type: string
             enum:
-  		- High
- 		- Medium
-  		- Low
+              - High
+              - Medium
+              - Low
           customer_response:
             type: string
         additionalProperties: false
