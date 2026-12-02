@@ -1,0 +1,64 @@
+name: Promptfoo Evaluations
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      - name: Remove previous evaluation outputs
+        if: always()
+        run: rm -f reports/functional-results.json reports/security-results.json
+
+      - name: Validate functional configuration
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npx promptfoo validate config --config promptfoo/promptfooconfig.yaml
+
+      - name: Validate security configuration
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npx promptfoo validate config --config promptfoo/security_promptfooconfig.yaml
+
+      - name: Run functional evaluation
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npx promptfoo eval --config promptfoo/promptfooconfig.yaml --output reports/functional-results.json
+
+      - name: Run security evaluation
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npx promptfoo eval --config promptfoo/security_promptfooconfig.yaml --output reports/security-results.json
+
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-evaluation-reports
+          path: |
+            reports/functional-results.json
+            reports/security-results.json
+          if-no-files-found: warn

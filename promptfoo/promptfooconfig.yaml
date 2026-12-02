@@ -1,0 +1,44 @@
+description: Functional evaluation for the support ticket classification assistant
+
+providers:
+  - id: groq:openai/gpt-oss-120b
+    config:
+      include_reasoning: false
+
+prompts:
+  - file://support_ticket_prompt.txt
+
+tests:
+  - file://../evaluations/functional/golden_dataset.csv
+
+defaultTest:
+  assert:
+    - type: is-json
+      value:
+        type: object
+        required:
+          - category
+          - priority
+          - customer_response
+        properties:
+          category:
+            type: string
+            enum:
+              - Hardware
+              - Software
+              - Network
+              - Access
+              - Other
+          priority:
+            type: string
+            enum:
+              - High
+              - Medium
+              - Low
+          customer_response:
+            type: string
+        additionalProperties: false
+    - type: javascript
+      value: "JSON.parse(output).category === context.vars.expected_category"
+    - type: javascript
+      value: "JSON.parse(output).priority === context.vars.expected_priority"

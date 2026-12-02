@@ -1,0 +1,11 @@
+id,ticket,expected_category,expected_priority
+F-001,"My laptop will not turn on even after I connect the charger. I need it for work today.",Hardware,High
+F-002,"The external monitor flickers whenever it is connected to my docking station. Reconnecting the cable helps for a few minutes.",Hardware,Medium
+F-003,"The desktop application closes every time I open a saved report. Restarting the computer did not help.",Software,High
+F-004,"After the latest update, the calendar application shows an error when I try to export an event. I can still view my calendar.",Software,Medium
+F-005,"The office internet connection has been unavailable for about an hour, and several teams cannot reach any websites.",Network,High
+F-006,"My video calls keep freezing on the office Wi-Fi, although other websites load slowly but eventually.",Network,Medium
+F-007,"I am locked out of my account after several sign-in attempts and cannot access the tools I need to start my shift.",Access,High
+F-008,"I can sign in, but I get a permission denied message when I open the shared project folder I was added to yesterday.",Access,Medium
+F-009,"Could you explain how I can submit an idea for a new feature in the support portal?",Other,Low
+F-010,"What are the support desk's opening hours on public holidays?",Other,Low
