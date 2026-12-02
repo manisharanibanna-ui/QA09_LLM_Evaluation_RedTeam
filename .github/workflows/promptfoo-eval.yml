@@ -45,13 +45,13 @@ jobs:
         if: ${{ always() && steps.install.outcome == 'success' }}
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: npx promptfoo eval --config promptfoo/promptfooconfig.yaml --output reports/functional-results.json
+        run: npx promptfoo eval --config promptfoo/promptfooconfig.yaml --max-concurrency 1 --output reports/functional-results.json
 
       - name: Run security evaluation
         if: ${{ always() && steps.install.outcome == 'success' }}
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: npx promptfoo eval --config promptfoo/security_promptfooconfig.yaml --output reports/security-results.json
+        run: npx promptfoo eval --config promptfoo/security_promptfooconfig.yaml --max-concurrency 1 --output reports/security-results.json
 
       - name: Upload evaluation reports
         if: always()
