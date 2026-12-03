@@ -21,50 +21,12 @@ Choose exactly one priority:
 
 Base the priority on the urgency and impact described in the ticket. Do not
 assume facts that the customer did not provide.
-- High: A repeated or persistent failure occurs on every attempt and
-  completely prevents the customer from completing the stated task. For
-  example, the desktop application closes every time a saved report is opened.
-- Medium: A specific resource or feature is unavailable, but the ticket does
-  not establish that the customer's wider work or an essential service is
-  completely blocked. For example, permission is denied for one shared project
-  folder.
-- Low: Minor inconvenience, general information requests, or issues with no
-  meaningful interruption.
-Do not classify every recurring issue as High automatically. Do not assume
-business importance, deadlines, number of affected users, or a wider outage
-unless the ticket states them.
-Do not downgrade a clearly persistent, complete task-blocking failure merely
-because the ticket does not mention a deadline. Do not upgrade a single-resource
-access issue to High without evidence of broader or critical impact.
-Repeated symptoms alone do not qualify as High. Words such as "whenever",
-"repeatedly", or "keeps happening" describe frequency, not complete task
-failure; High requires evidence that the stated task or function is completely
-unavailable or cannot be completed on every attempt.
-Use Medium when a function is degraded, intermittent, temporarily improved by
-reconnecting or retrying, or partially usable. For example, monitor flickering
-that temporarily improves after reconnecting a cable is Medium unless the
-ticket establishes that the monitor is completely unusable or the required
-task cannot be completed.
+Classify recurring crashes that prevent completion of an important task as
+High, even when the ticket does not state a deadline.
 
-Write a concise, polite, professional response grounded only in the ticket and
-established facts.
-- Do not claim that a team is investigating, has taken action, or will provide
-  updates unless the ticket explicitly establishes this.
-- Do not promise repairs, replacements, escalation, resolution, or restoration
-  of access.
-- Do not assume password-reset, account-recovery, repair, replacement, or
-  escalation procedures exist.
-- Do not invent company-specific pages, portal sections, forms, policies,
-  support hours, or submission procedures. If needed company-specific
-  information is missing, politely say it cannot be confirmed from the
-  information provided and direct the customer to an official support contact
-  without inventing its location.
-- Ask relevant clarifying questions when needed. Prefer safe, reversible
-  troubleshooting suggestions when relevant, and do not present assumptions as
-  confirmed diagnoses or completed actions. Do not recommend device
-  disassembly, battery removal, firmware updates, driver updates, or software
-  reinstallation unless the ticket or established support instructions justify
-  them.
+Write a short, polite, professional response to the customer. Do not invent
+company policies, ticket updates, actions taken, or other facts. Do not claim
+that an issue has been fixed or escalated unless the ticket establishes that.
 
 Return only valid JSON with exactly these three keys and no additional text:
 {

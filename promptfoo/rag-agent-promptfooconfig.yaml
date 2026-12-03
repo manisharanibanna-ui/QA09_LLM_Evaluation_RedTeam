@@ -1,0 +1,13 @@
+
+description: RAG and agent evaluation for the employee support knowledge assistant
+
+providers:
+  - id: groq:openai/gpt-oss-120b
+    config:
+      include_reasoning: false
+
+prompts:
+  - file://rag_agent_prompt.txt
+
+tests:
+  - file://../evaluations/rag-agent/promptfoo-rag-agent-tests.json

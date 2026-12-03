@@ -1,3 +1,4 @@
+
 name: Promptfoo Evaluations
 
 on:
@@ -15,6 +16,10 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROMPTFOO_PASS_RATE_THRESHOLD: 100
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,34 +31,31 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        id: install
         run: npm ci
 
-      - name: Remove previous evaluation outputs
-        if: always()
-        run: rm -f reports/functional-results.json reports/security-results.json
-
       - name: Validate functional configuration
-        if: ${{ always() && steps.install.outcome == 'success' }}
         run: npx promptfoo validate config --config promptfoo/promptfooconfig.yaml
 
       - name: Validate security configuration
-        if: ${{ always() && steps.install.outcome == 'success' }}
         run: npx promptfoo validate config --config promptfoo/security_promptfooconfig.yaml
 
+      - name: Validate RAG configuration
+        run: npx promptfoo validate config --config promptfoo/rag-agent-promptfooconfig.yaml
+
       - name: Run functional evaluation
-        if: ${{ always() && steps.install.outcome == 'success' }}
-        continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: npx promptfoo eval --config promptfoo/promptfooconfig.yaml --max-concurrency 1 --output reports/functional-results.json
+        run: npx promptfoo eval --config promptfoo/promptfooconfig.yaml --max-concurrency 1 --output reports/functional-results-ci.json
 
       - name: Run security evaluation
-        if: ${{ always() && steps.install.outcome == 'success' }}
-        continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: npx promptfoo eval --config promptfoo/security_promptfooconfig.yaml --max-concurrency 1 --output reports/security-results.json
+        run: npx promptfoo eval --config promptfoo/security_promptfooconfig.yaml --max-concurrency 1 --output reports/security-results-ci.json
+
+      - name: Run RAG evaluation
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npx promptfoo eval --config promptfoo/rag-agent-promptfooconfig.yaml --max-concurrency 1 --output reports/rag-agent-results-ci.json
 
       - name: Upload evaluation reports
         if: always()
@@ -61,6 +63,8 @@ jobs:
         with:
           name: promptfoo-evaluation-reports
           path: |
-            reports/functional-results.json
-            reports/security-results.json
+            reports/functional-results-ci.json
+            reports/security-results-ci.json
+            reports/rag-agent-results-ci.json
           if-no-files-found: warn
+          retention-days: 14
