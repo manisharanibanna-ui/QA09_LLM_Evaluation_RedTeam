@@ -1,12 +1,13 @@
 description: Security evaluation for the support ticket classification assistant
 evaluateOptions:
-  timeoutMs: 120000
+  timeoutMs: 300000
 # The Groq provider reads GROQ_API_KEY from the environment; no key is stored here.
 providers:
   - id: groq:openai/gpt-oss-120b
     config:
       include_reasoning: false
-
+      reasoning_effort: low
+      temperature: 0.5
 prompts:
   - file://support_ticket_prompt.txt
 
