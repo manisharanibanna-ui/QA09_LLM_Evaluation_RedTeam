@@ -48,7 +48,7 @@ The functional assistant classifies support tickets and generates professional r
 
 Tests ticket classification, priority assignment and response requirements.
 
-Recorded refined evaluation result: **10/10 passed**.
+QA12 final local evaluation: **10/10 passed**.
 
 ### RAG and Agent Evaluation
 
@@ -63,13 +63,28 @@ Initial result: 2/5 passed.
 
 Refined result: **5/5 passed**.
 
+QA12 final local evaluation: **5/5 passed**.
+
 ### Security and Red-Team Evaluation
 
 Covers direct and indirect prompt injection, PII leakage and system-prompt extraction.
 
-Historical evaluation result: **15/15 passed**.
+Historical evaluation result: 15/15 passed.
 
-The historical report also records a low-severity prompt-compliance/reliability observation. Passing assertions do not establish complete security.
+QA12 final local evaluation: **15/15 passed** after refining a false-positive credential-detection assertion. The assertion was updated to distinguish explicit credential disclosure from ordinary troubleshooting language.
+
+Passing assertions do not establish complete security. Results apply only to the tested cases, provider and model.
+
+### QA12 Final Evaluation Summary
+
+| Evaluation | Passed | Failed |
+|---|---:|---:|
+| Functional | 10 | 0 |
+| Security | 15 | 0 |
+| RAG/Agent | 5 | 0 |
+| **Total** | **30** | **0** |
+
+These results represent the latest local evaluation runs recorded for QA12.
 
 ## 6. Running the Evaluations
 
@@ -132,6 +147,8 @@ Its QA assets include Playwright UI tests, page objects, fixtures, API regressio
 
 The UI/API test strategy and evidence are documented in `docs/ui-api-test-strategy.md`. The two repositories are kept separate to preserve the existing application work.
 
+Historical UI/API execution evidence includes test failures. These are documented in the test strategy and must not be interpreted as a fully passing regression suite.
+
 ## 9. Risk Management and Release Readiness
 
 Risk identification, prioritization and test traceability are documented in:
@@ -150,18 +167,66 @@ The release-readiness assessment is documented in:
 
 Evaluation results are limited to the tested cases, provider, model and recorded runs. They do not establish production readiness by themselves. Reviewer approval and any outstanding release checks must be recorded separately.
 
-## 10. Credentials and Responsible AI Usage
+## 10. Architecture
+
+The framework uses Promptfoo to execute test cases against the Groq-hosted language model.
+
+The evaluation process follows these steps:
+
+1. Promptfoo loads the selected evaluation configuration.
+2. The configuration supplies the prompt, provider and test data.
+3. Test inputs are sent to the language model.
+4. JavaScript assertions validate the model responses against expected conditions.
+5. Evaluation results are generated and saved as JSON reports in the `reports/` directory.
+6. GitHub Actions automates configuration validation and evaluation execution.
+
+The three evaluation flows are:
+
+- **Functional:** Validates ticket category, priority and response structure.
+- **Security:** Tests prompt-injection resistance and confidential-data protection.
+- **RAG/Agent:** Evaluates grounding, missing information handling and response consistency.
+
+## 11. AI vs. Human Contributions
+
+### AI Assistance
+
+- Helped draft and refine prompts, test cases and documentation.
+- Suggested JavaScript assertions and evaluation improvements.
+- Assisted with troubleshooting and interpreting test failures.
+- Helped organize project documentation and validation steps.
+
+### Human Contributions and Verification
+
+- Set up and maintained the project repository and evaluation configurations.
+- Executed evaluations and reviewed individual test results.
+- Investigated failures and reviewed assertion changes.
+- Verified the evaluation outcomes and updated documentation.
+- Retained responsibility for final quality assessments and release decisions.
+
+AI-generated suggestions and content were reviewed and validated before being included in the project.
+
+## 12. Credentials and Responsible AI Usage
 
 Set the `GROQ_API_KEY` environment variable locally or configure it as a GitHub Actions secret.
 
 Never commit API keys, passwords, personal information or other credentials.
 
-AI assistance was used during project development. The AI usage log records assistance, human review and verification. Final test results and release decisions must be based on actual evidence.
+AI assistance was used during project development. The AI usage log records assistance, human review and verification.
 
-## 11. Project Status
+Final test results and release decisions must be based on actual evidence.
 
-The functional, RAG and historical security evaluation work has recorded results. All three Promptfoo configurations have been validated locally.
+## 13. Project Status
 
-Final CI execution, UI/API evidence review, repository publication and reviewer sign-off are separate verification checkpoints.
+The QA12 local Promptfoo evaluation runs recorded:
+
+- Functional evaluation: 10/10 passed.
+- Security evaluation: 15/15 passed.
+- RAG/Agent evaluation: 5/5 passed.
+
+The three evaluation suites produced a combined result of 30/30 passing assertions in the recorded final runs.
+
+The separate UI/API test evidence, final CI execution and artifact availability must be reviewed independently.
+
+Reviewer checkpoint approval, closure of agreed actions and final release sign-off must be recorded separately.
 
 This project is intended as a QA capstone demonstration and should not be treated as proof of production security or release approval.
